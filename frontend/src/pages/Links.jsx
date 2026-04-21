@@ -76,7 +76,7 @@ export default function LinksPage({ onAnalytics }) {
       </div>
 
       {showCreate && (
-        <div style={{ background: C.card, border: `1px solid ${C.accent}33`, borderRadius: 14, padding: 20, display: "flex", flexDirection: "column", gap: 12 }}>
+        <div style={{ background: C.card, border: `1px solid color-mix(in srgb, ${C.accent}, transparent 80%)`, borderRadius: 14, padding: 20, display: "flex", flexDirection: "column", gap: 12 }}>
           <p style={{ margin: 0, fontWeight: 600, color: C.text }}>Buat Link Baru</p>
           {[
             { key: "original_url", placeholder: "URL lengkap (https://...)", label: "URL Tujuan *" },
@@ -121,7 +121,7 @@ export default function LinksPage({ onAnalytics }) {
             </div>
             <div style={{ fontSize: 11, color: C.muted, textAlign: "right" }}>{fmtDate(link.created_at)}</div>
             <div style={{ display: "flex", gap: 6 }}>
-              <button onClick={() => onAnalytics(link)} style={{ background: `${C.accent}18`, border: "none", borderRadius: 7, padding: "6px 12px", color: C.accent, fontSize: 12, cursor: "pointer", fontWeight: 500 }}>Analitik</button>
+              <button onClick={() => onAnalytics(link)} style={{ background: `color-mix(in srgb, ${C.accent}, transparent 90%)`, border: "none", borderRadius: 7, padding: "6px 12px", color: C.accent, fontSize: 12, cursor: "pointer", fontWeight: 500 }}>Analitik</button>
               <button onClick={() => toggleActive(link.id, link.is_active)} style={{ background: link.is_active ? `${C.amber}15` : `${C.green}15`, border: "none", borderRadius: 7, padding: "6px 12px", color: link.is_active ? C.amber : C.green, fontSize: 12, cursor: "pointer", fontWeight: 500 }}>
                 {link.is_active ? "Nonaktifkan" : "Aktifkan"}
               </button>

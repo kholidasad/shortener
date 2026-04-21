@@ -1,3 +1,27 @@
+:root {
+  --accent: #4f8ef7;
+  --accent2: #7c6af7;
+  
+  /* Light Mode Defaults */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-dim: #64748b;
+  --muted: #94a3b8;
+}
+
+[data-theme='dark'] {
+  --bg: #0d0f14;
+  --surface: #161923;
+  --card: #1c2130;
+  --border: #252d3d;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --muted: #6b7a9b;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -5,10 +29,11 @@
 }
 
 body {
-  background: #0d0f14;
-  color: #e2e8f0;
+  background: var(--bg);
+  color: var(--text);
   font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition: background 0.3s, color 0.3s;
 }
 
 ::-webkit-scrollbar {

@@ -7,6 +7,7 @@ import DashboardPage from "./pages/Dashboard";
 import LinksPage from "./pages/Links";
 import AnalyticsPage from "./pages/Analytics";
 import LoginPage from "./pages/Login";
+import SettingsPage from "./pages/Settings";
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -15,6 +16,15 @@ export default function App() {
   const navigate = useNavigate();
 
   useEffect(() => {
+    // Initialize theme colors
+    const primary = localStorage.getItem('theme-primary') || '#4f8ef7';
+    const secondary = localStorage.getItem('theme-secondary') || '#7c6af7';
+    const theme = localStorage.getItem('theme-mode') || 'dark';
+    
+    document.documentElement.style.setProperty('--accent', primary);
+    document.documentElement.style.setProperty('--accent2', secondary);
+    document.documentElement.setAttribute('data-theme', theme);
+
     const token = localStorage.getItem('token');
     if (token) {
       authApi.me()
@@ -76,6 +86,12 @@ export default function App() {
             <>
               <div style={{ marginBottom: 24 }}><h1 style={{ margin: 0, fontSize: 22, fontWeight: 700 }}>Analitik Link</h1></div>
               <AnalyticsPage link={analyticsLink} onBack={() => navigate('/links')} />
+            </>
+          } />
+          <Route path="/settings" element={
+            <>
+              <div style={{ marginBottom: 24 }}><h1 style={{ margin: 0, fontSize: 22, fontWeight: 700 }}>Pengaturan</h1></div>
+              <SettingsPage />
             </>
           } />
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
