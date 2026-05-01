@@ -34,7 +34,12 @@ export default function AnalyticsPage({ link, onBack }) {
       <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
         <StatCard label="Total Klik" value={link.click_count} color={C.accent} />
         <StatCard label="Pengunjung Unik" value={data.unique_visitors} color={C.accent2} />
-        <StatCard label="Konversi" value={Math.round((data.unique_visitors / (link.click_count || 1)) * 100)} sub="% unique" color={C.green} />
+        <StatCard
+          label="Konversi"
+          value={Math.round((link.click_count / (data.unique_visitors || 1)) * 100)}
+          sub="% unique"
+          color={C.green}
+        />
       </div>
 
       <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 14, padding: 24 }}>
